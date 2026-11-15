@@ -1,176 +1,517 @@
-<!DOCTYPE HTML>
-<!--
-	Massively by HTML5 UP
-	html5up.net | @ajlkn
-	Free for personal and commercial use under the CCA 3.0 license (html5up.net/license)
--->
-<html>
-	<head>
-		<title>Massively by HTML5 UP</title>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-		<link rel="stylesheet" href="assets/css/main.css" />
-		<noscript><link rel="stylesheet" href="assets/css/noscript.css" /></noscript>
-	</head>
-	<body class="is-preload">
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flynn Nguyen · Mechanical Engineering Portfolio</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23111111'/%3E%3Ctext x='50%25' y='53%25' dominant-baseline='middle' text-anchor='middle' font-family='Inter, system-ui, sans-serif' font-weight='700' font-size='28' fill='%23f2f1ec'%3EFN%3C/text%3E%3C/svg%3E">
+<meta name="description" content="Portfolio of Flynn Nguyen, Mechanical and Materials Engineering student at Queen's University.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #f2f1ec;
+    --paper-card: #e9e8e2;
+    --ink: #111111;
+    --muted: #666666;
+    --line: #d8d7d0;
+    --accent: #111111;
+    --wip: #b45309;
+    --wip-soft: #fdf1e3;
+    --sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+  body {
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 16px; line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--accent); }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  [hidden] { display: none !important; }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 24px; }
 
-		<!-- Wrapper -->
-			<div id="wrapper" class="fade-in">
+  header.top {
+    position: sticky; top: 0; z-index: 10; background: rgba(242,241,236,.92);
+    backdrop-filter: blur(8px); border-bottom: 1px solid var(--line);
+  }
+  header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+  .brand { font-family: var(--sans); font-weight: 700; font-size: 20px; color: var(--ink); text-decoration: none; letter-spacing: -0.02em; }
+  nav a { margin-left: 24px; color: var(--ink); text-decoration: none; font-size: 15px; font-weight: 500; }
+  nav a:hover { color: var(--muted); }
 
-				<!-- Intro -->
-					<div id="intro">
-						<h1>Flynn Nguyen's Portfolio<br />
-						</h1>
-						<p>Mechanical Engineering student at Queen's University<a href="https://www.linkedin.com/in/flynn-nguyen-b2a436333/"><br>@FlynnNguyen</a>  <a href=></a><br />
-						<a ></a></p>
-						<ul class="actions">
-							<li><a href="#header" class="button icon solid solo fa-arrow-down scrolly">Continue</a></li>
-						</ul>
-					</div>
+  /* Hero */
+  .hero { padding: 80px 0 64px; border-bottom: 1px solid var(--line); }
+  .hero .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center; }
+  .hero-left { display: flex; flex-direction: column; justify-content: center; }
+  .hero-right { width: 100%; display: flex; justify-content: center; }
+  .profile-photo-large {
+    width: 100%; max-width: 440px; aspect-ratio: 1 / 1; object-fit: cover;
+    border-radius: 4px; border: 1px solid var(--line); display: block;
+  }
+  h1 { font-family: var(--sans); font-weight: 700; font-size: clamp(48px, 6vw, 72px); line-height: 1.02; margin: 0 0 24px; letter-spacing: -0.035em; color: var(--ink); }
+  .role { font-size: 17px; color: var(--ink); margin: 0 0 20px; line-height: 1.55; max-width: 52ch; }
+  .hero p { max-width: 52ch; margin: 0 0 16px; font-size: 16px; color: var(--ink); line-height: 1.55; }
 
-				<!-- Header -->
-					<header id="header">
-						<a href="index.html" class="logo">Flynn Nguyen</a>
-					</header>
+  .stats-row {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px;
+    margin: 32px 0 32px; padding-top: 20px; border-top: 1px solid var(--line);
+  }
+  .stat-item strong { display: block; font-size: 16px; color: var(--ink); font-weight: 700; letter-spacing: -0.01em; }
+  .stat-item span { color: var(--muted); font-size: 14px; }
 
-				<!-- Nav -->
-					<nav id="nav">
-						<ul class="links">
-							<li class="active"><a href="index.html">This is Flynn's Portfolio</a></li>
-		
-						</ul>
-						<ul class="icons">
-							<li><a href="https://www.linkedin.com/in/flynn-nguyen-b2a436333/" class="icon brands fa-linkedin"><span class="label">LinkedIn</span></a></li>
-							<li><a href="https://github.com/flynnnguyen" class="icon brands fa-github"><span class="label">GitHub</span></a></li>
-						</ul>
-					</nav>
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-block; padding: 12px 24px; border-radius: 4px; font-weight: 600;
+    text-decoration: none; border: 1px solid var(--ink); font-size: 15px; cursor: pointer; font-family: var(--sans); transition: all 0.15s ease;
+  }
+  .btn.primary { background: var(--ink); color: #fff; }
+  .btn.primary:hover { background: #333; border-color: #333; }
+  .btn.secondary { background: transparent; color: var(--ink); }
+  .btn.secondary:hover { background: var(--paper-card); }
 
-				<!-- Main -->
-					<div id="main">
+  section.block { padding: 48px 0 32px; }
+  #projects-title { margin-bottom: 24px; }
+  h2 { font-family: var(--sans); font-weight: 700; font-size: 36px; margin: 0 0 8px; letter-spacing: -0.025em; }
+  .lede { color: var(--muted); margin: 0 0 36px; max-width: 60ch; font-size: 16px; }
 
-						<!-- Featured Post -->
-							<article class="post featured">
-								<header class="major">
-									<span class="date"></span>
-									<h2><a>"James" The Plane<br />
-									</a></h2>
-									<p>Diagnosed, assembled, and tested the complete electronic system for "James" the Plane</p>
-								</header>
-								<a href="https://drive.google.com/file/d/10UrupCQgKyQBSSrnqQ3aWtDDeeoJyPxW/view?usp=sharing" class="image main"><img src="images\James.jpeg" alt="" /></a>
-								<ul class="actions special">
-									<li><a href="https://drive.google.com/file/d/10UrupCQgKyQBSSrnqQ3aWtDDeeoJyPxW/view?usp=sharing" class="button large">View Project</a></li>
-								</ul>
-							</article>
+  /* Project cards (now links to their own pages) */
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 24px; }
+  .card {
+    background: #fff; border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+    display: flex; flex-direction: column; text-align: left; padding: 0;
+    color: inherit; text-decoration: none; transition: border-color 0.15s ease;
+  }
+  .card:hover { border-color: var(--ink); }
+  .card img { width: 100%; height: 200px; object-fit: cover; display: block; background: var(--paper-card); }
+  .card-body { padding: 20px; }
+  .card h3 { font-family: var(--sans); font-weight: 600; font-size: 20px; line-height: 1.3; margin: 0 0 6px; letter-spacing: -0.015em; }
+  .org { color: var(--muted); font-size: 14px; margin: 0 0 10px; }
+  .card p.sum { margin: 0; font-size: 15px; color: var(--ink); line-height: 1.5; }
+  .badge {
+    display: inline-block; background: var(--wip-soft); color: var(--wip); font-weight: 600;
+    font-size: 13px; padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;
+  }
+  .card.featured { grid-column: 1 / -1; flex-direction: row; }
+  .card.featured img { width: 45%; height: auto; min-height: 260px; }
+  .card.featured .card-body { padding: 32px; align-self: center; }
+  .card.featured h3 { font-size: 24px; }
 
-						<!-- Posts -->
-							<section class="posts">
-								<article>
-									<header>
-										<span class="date">Realtime Robotics</span>
-										<h2><a>System Integration Internship<br />
-										</a></h2>
-									</header>
-									<a href="https://drive.google.com/file/d/1Jns2hPrwlNMiuYcQ93ZaG_7Y_FLcIzi-/view?usp=sharing" class="image fit"><img src="images\RTR.png" alt="" /></a>
-									<p>Designed a backup power supply utilizing Altium Designer</p>
-									<ul class="actions special">
-										<li><a href="https://drive.google.com/file/d/1Jns2hPrwlNMiuYcQ93ZaG_7Y_FLcIzi-/view?usp=sharing" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">Queen's Aerospace Design Team</span>
-										<h2><a>System Integration Engineer<br />
-										</a></h2>
-									</header>
-									<a href="https://drive.google.com/file/d/1p2PXkuXExMGlmt648w7hqaeNsiIGaocX/view?usp=sharing" class="image fit"><img src="images\QADT.png" alt="" /></a>
-									<p>Designed the drone’s power distribution board for the AIAA 2026 competition</p>
-									<ul class="actions special">
-										<li><a href="https://drive.google.com/file/d/1p2PXkuXExMGlmt648w7hqaeNsiIGaocX/view?usp=sharing" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">Queen's Aerospace Design Team</span>
-										<h2><a>Thrust Stand<br />
-										</a></h2>
-									</header>
-									<a href="https://drive.google.com/file/d/1SRKwXf8vuMFjGqMYobQFyNJyqF20B-BK/view?usp=sharing" class="image fit"><img src="images\Thruststand.png" alt="" /></a>
-									<p>Designed a thrust stand to collect thrust vs throttle performance data for the AIAA 2026 competition report.</p>
-									<ul class="actions special">
-										<li><a href="https://drive.google.com/file/d/1SRKwXf8vuMFjGqMYobQFyNJyqF20B-BK/view?usp=sharing" class="button">View Project</a></li>
-									</ul>
-								</article>
-								<article>
-									<header>
-										<span class="date">Queen's University</span>
-										<h2><a>Water Filtration System<br />
-										</a></h2>
-									</header>
-									<a href="https://drive.google.com/file/d/1_9xjGcjyw-U5JSDKSPhFvpKtERgKQH9a/view?usp=sharing" class="image fit"><img src="images\Filtration.jpeg" alt="" /></a>
-									<p>Worked in a team of five to design a water filtration system using Arduino and SolidWorks for system control and mechanical design.</p>
-									<ul class="actions special">
-										<li><a href="https://drive.google.com/file/d/1_9xjGcjyw-U5JSDKSPhFvpKtERgKQH9a/view?usp=sharing" class="button">View Project</a></li>
-									</ul>
-								</article>
+  .skills { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 28px; }
+  .skills h3 { font-size: 16px; font-weight: 700; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .skills p { margin: 0; color: var(--muted); font-size: 15px; line-height: 1.5; }
 
-								<article>
-									<header>
-										<span class="date">Personal Project</span>
-										<h2><a>Prosthetic Toe<br />
-										</a></h2>
-									</header>
-									<a href="https://drive.google.com/file/d/1Q490yGaPjJ74kO7GoYde8qKmd-txCgtP/view?usp=sharing" class="image fit"><img src="images\Toe.png" alt="" /></a>
-									<p>Custom prosthetic toe designed from scratch in Fusion 360, with an articulated joint replicating natural hallux flexion.</p>
-									<ul class="actions special">
-										<li><a href="https://drive.google.com/file/d/1Q490yGaPjJ74kO7GoYde8qKmd-txCgtP/view?usp=sharing" class="button">View Project</a></li>
-									</ul>
-								</article>
-								
-							</section>
+  .timeline { list-style: none; margin: 0; padding: 0; }
+  .timeline li { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
+  .timeline .when { color: var(--muted); font-size: 15px; font-weight: 500; }
+  .timeline h3 { margin: 0 0 4px; font-size: 18px; font-weight: 600; letter-spacing: -0.01em; }
+  .timeline p { margin: 0; font-size: 15px; color: var(--muted); }
 
-				
+  /* Project page */
+  .proj { padding: 40px 0 24px; }
+  .back { display: inline-block; margin-bottom: 28px; color: var(--ink); font-weight: 500; font-size: 15px; text-decoration: none; }
+  .back:hover { color: var(--muted); }
+  .proj h1 { font-size: clamp(34px, 5vw, 52px); margin-bottom: 8px; }
+  .proj .org { font-size: 16px; margin-bottom: 28px; }
+  .proj-cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; margin-top: 8px; }
+  .proj h4 { margin: 28px 0 8px; font-size: 16px; font-weight: 700; }
+  .proj h4:first-child { margin-top: 0; }
+  .proj p { max-width: 62ch; margin: 0 0 12px; }
+  .proj ul { margin: 0; padding-left: 20px; max-width: 62ch; }
+  .proj li { margin-bottom: 8px; }
+  .meta { border-top: 1px solid var(--line); padding-top: 16px; align-self: start; }
+  .meta div { padding: 10px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+  .meta strong { display: block; font-size: 14px; color: var(--muted); font-weight: 500; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; margin: 0 0 40px; }
+  .gallery figure { margin: 0; }
+  .gallery img { width: 100%; max-height: 440px; object-fit: cover; display: block; border: 1px solid var(--line); border-radius: 4px; background: var(--paper-card); }
+  .gallery.single img { width: auto; max-width: 100%; max-height: 440px; object-fit: contain; }
+  .gallery figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
+  .gallery.single { grid-template-columns: 1fr; }
+  .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
+  .pager a { text-decoration: none; font-weight: 600; max-width: 45%; }
+  .pager a:hover { color: var(--muted); }
+  .pager span { display: block; color: var(--muted); font-weight: 400; font-size: 14px; }
+  .pager .next { text-align: right; margin-left: auto; }
 
-						<section class="split contact">
-							<section class="alt">
-								<h3>Address</h3>
-								<p>Address 1: 245 Albert Street<br />
-								Kingston, ON K7L 3V4, Canada<br />
-								<br /> Address 2 : 214 Beverley Street<br />
-								Toronto, ON M5T 1Z3, Canada</p>
-							</section>
-							<section>
-								<h3>Phone</h3>
-								<p><a href="#">(437)-858-1714</a></p>
-							</section>
-							<section>
-								<h3>Email</h3>
-								<p><a href="#">flynnnguyen2024@gmail.com</a></p>
-							</section>
-							<section>
-								<h3>Social</h3>
-								<ul class="icons alt">
-									<li><a href="https://www.linkedin.com/in/flynn-nguyen-b2a436333/" class="icon brands alt fa-linkedin"><span class="label">LinkedIn</span></a></li>
-									<li><a href="https://github.com/flynnnguyen" class="icon brands alt fa-github"><span class="label">GitHub</span></a></li>
-								</ul>
-							</section>
-						</section>
-					</footer>
+  /* Footer */
+  footer { margin-top: 72px; padding: 64px 0 56px; border-top: 1px solid var(--line); }
+  footer h2 { margin-bottom: 12px; }
+  .footer-locations { display: flex; gap: 16px; margin-bottom: 20px; color: var(--muted); font-size: 15px; font-weight: 500; }
+  .email-headline {
+    font-family: var(--sans); font-weight: 700; font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.15; letter-spacing: -0.035em; color: var(--ink); text-decoration: underline;
+    text-underline-offset: 6px; display: inline-block; margin-bottom: 24px; word-break: break-word;
+  }
+  .email-headline:hover { color: var(--muted); }
+  .footer-buttons { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 40px; }
+  footer .small { color: var(--muted); font-size: 14px; margin: 0; }
 
-				<!-- Copyright -->
-					<div id="copyright">
-						<ul><li>&copy; Untitled</li><li>Design: <a href="https://html5up.net">HTML5 UP</a></li></ul>
-					</div>
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; gap: 32px; }
+    .hero-right { order: -1; }
+    .profile-photo-large { max-width: 320px; }
+    .stats-row { grid-template-columns: 1fr; gap: 16px; }
+    .card.featured { flex-direction: column; }
+    .card.featured img { width: 100%; min-height: 0; height: 220px; }
+    .timeline li { grid-template-columns: 1fr; gap: 4px; }
+    .proj-cols { grid-template-columns: 1fr; gap: 24px; }
+    nav a { margin-left: 16px; }
+  }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
 
-			</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#/">Flynn Nguyen</a>
+    <nav aria-label="Main">
+      <a href="#/projects">Projects</a>
+      <a href="#/experience">Experience</a>
+      <a href="#/skills">Skills</a>
+      <a href="#/contact">Contact</a>
+    </nav>
+  </div>
+</header>
 
-		<!-- Scripts -->
-			<script src="assets/js/jquery.min.js"></script>
-			<script src="assets/js/jquery.scrollex.min.js"></script>
-			<script src="assets/js/jquery.scrolly.min.js"></script>
-			<script src="assets/js/browser.min.js"></script>
-			<script src="assets/js/breakpoints.min.js"></script>
-			<script src="assets/js/util.js"></script>
-			<script src="assets/js/main.js"></script>
+<!-- HOME VIEW -->
+<div id="home">
+<main>
 
-	</body>
+  <section class="hero" aria-labelledby="about-title">
+    <div class="wrap">
+      <div class="hero-left">
+        <h1 id="about-title">Flynn Nguyen</h1>
+        <p class="role">Mechanical and Materials Engineering student at Queen's University with a passion for UAV systems, embedded control, and biomechanical design.</p>
+        <p>I build projects where mechanical design, PCB electronics, and testing meet. Currently leading a five-person research and design team at Queen's Applied Biotechnology.</p>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <strong>Queen's University</strong>
+            <span>Mech. &amp; Materials Eng.</span>
+          </div>
+          <div class="stat-item">
+            <strong>Class of 2028</strong>
+            <span>Graduating May 2028</span>
+          </div>
+        </div>
+
+        <div class="buttons">
+          <a class="btn primary" href="#/projects">View projects</a>
+          <a class="btn secondary" href="#/contact">Get in touch</a>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <img src="images/f01be515-0f1b-4f46-bd6b-42c8533bbb58.jpeg" alt="Flynn Nguyen" class="profile-photo-large">
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="projects" aria-labelledby="projects-title">
+    <div class="wrap">
+      <h2 id="projects-title">Featured Projects</h2>
+      
+      <div class="grid" id="project-grid"></div>
+    </div>
+  </section>
+
+  <section class="block" id="experience" aria-labelledby="exp-title">
+    <div class="wrap">
+      <h2 id="exp-title">Experience</h2>
+      <ul class="timeline">
+        <li>
+          <div class="when">Sep 2026 – Mar 2027</div>
+          <div><h3>Project Lead, Biomimetic Prosthetic Foot</h3><p>Queen's Applied Biotechnology. Leading a five-person research and design team. In progress.</p></div>
+        </li>
+        <li>
+          <div class="when">2025 – present</div>
+          <div><h3>Queen's Aerospace Design Team</h3><p>Systems Integration in 2025–26. Propulsion and testing subteam this year.</p></div>
+        </li>
+        <li>
+          <div class="when">Summer 2025</div>
+          <div><h3>Systems Integration Engineer Intern, Realtime Robotics</h3><p>UAV flight control systems and a backup power supply board designed in Altium Designer.</p></div>
+        </li>
+        <li>
+          <div class="when">2026 – present</div>
+          <div><h3>Teaching Assistant, Queen's University</h3><p>Facilitate design studios for 12 to 16 student teams a week, coaching technical reports and 3D modeling.</p></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="block" id="skills" aria-labelledby="skills-title">
+    <div class="wrap">
+      <h2 id="skills-title">Skills</h2>
+      <div class="skills" style="margin-top:24px">
+        <div><h3>Design and analysis</h3><p>SolidWorks, Fusion 360, Onshape, GD&amp;T, stress and strain analysis, MATLAB Simscape Multibody</p></div>
+        <div><h3>Electronics</h3><p>Altium Designer, PCB design, soldering, data acquisition with strain gauges and ADCs, ESP32, Arduino</p></div>
+        <div><h3>UAV and controls</h3><p>Betaflight, PID tuning, RF link setup, ESC and motor wiring, flight control integration</p></div>
+        <div><h3>Data and documentation</h3><p>Microsoft Excel (data analysis, error propagation, charts), technical report writing (Microsoft Word)</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- PROJECT VIEW (filled in by the script) -->
+<main id="project-view" hidden>
+  <div class="wrap proj" id="project-content"></div>
+</main>
+
+<!-- CONTACT FOOTER -->
+<footer id="contact">
+  <div class="wrap">
+    <h2>Contact</h2>
+    <div class="footer-locations">
+      <span>Kingston, ON</span>
+      <span>·</span>
+      <span>Toronto, ON</span>
+    </div>
+    <a href="mailto:flynnnguyen2024@gmail.com" class="email-headline">flynnnguyen2024@gmail.com</a>
+    <div class="footer-buttons">
+      <a class="btn primary" href="mailto:flynnnguyen2024@gmail.com">Email me</a>
+      <a class="btn secondary" href="https://www.linkedin.com/in/flynn-nguyen-b2a436333/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn secondary" href="https://github.com/flynnnguyen" target="_blank" rel="noopener">GitHub</a>
+    </div>
+    <p class="small">&copy; <span id="year">2026</span> Flynn Nguyen</p>
+  </div>
+</footer>
+
+<script>
+/* ------------------------------------------------------------------
+   EDIT YOUR PROJECTS HERE.
+   Each project gets its own page at  yoursite/#/projects/<id>
+   - images: a list of pictures from your images folder. Add more
+     lines to show a bigger gallery. caption is optional.
+   - report: link to a full PDF (leave "" for none).
+   ------------------------------------------------------------------ */
+var projects = [
+  {
+    id: "prosthetic-foot",
+    inProgress: true,
+    title: "Biomimetic Prosthetic Foot",
+    org: "Queen's Applied Biotechnology · Project Lead · Sep 2026 – Mar 2027",
+    img: "images/Toe.png",
+    images: [
+      { src: "images/Toe.png", caption: "Early CAD of the hallux-inspired toe joint" }
+    ],
+    summary: "Leading a five-person team studying MTP joint and arch mechanics to model and simulate a simplified biomimetic prosthetic foot against rigid ESAR designs.",
+    overview: "Aiming to mimic the key structure and mechanics of the human foot (toe joint, arch, and windlass mechanism) in a simplified design. The project evaluates how the MTP joint and arch influence load distribution across the gait cycle, comparing performance against a conventional rigid ESAR-style foot under varying payload conditions.",
+    role: [
+      "Lead a team of five and manage the project roadmap and milestones",
+      "Direct two sub-teams: Fusion 360 CAD modeling, and MATLAB Simscape Multibody gait simulation",
+      "Develop parametric models of the hallux-inspired toe joint and arch structure",
+      "Evaluate dynamic load distribution and compare performance against rigid ESAR baseline models"
+    ],
+    status: "In progress. The project runs until March 2027. This page will be updated with CAD renders and simulation results as each phase finishes.",
+    tools: "Fusion 360, MATLAB Simscape Multibody",
+    report: ""
+  },
+  {
+    id: "backup-power-supply",
+    title: "Backup Power Supply",
+    org: "Realtime Robotics · Systems Integration Engineer Intern",
+    img: "images/RTR.png",
+    images: [
+      { src: "images/RTR.png", caption: "" }
+    ],
+    summary: "Designed a backup power supply board in Altium Designer for a UAV flight control system.",
+    overview: "During my internship on the systems integration team I worked on UAV flight control and designed a backup power supply so the system keeps running if the main supply drops out.",
+    role: [
+      "Designed an LM5176-based buck-boost converter and its PCB in Altium Designer",
+      "Specification: 12 V minimum input, 32 V output at 5 A, 300 kHz switching frequency",
+      "Worked on UAV flight control integration"
+    ],
+    status: "",
+    tools: "Altium Designer",
+    report: "https://drive.google.com/file/d/1Jns2hPrwlNMiuYcQ93ZaG_7Y_FLcIzi-/view?usp=sharing"
+  },
+  {
+    id: "james-the-plane",
+    title: "\u201CJames\u201D the Plane",
+    org: "Queen's Aerospace Design Team",
+    img: "images/James.jpeg",
+    images: [
+      { src: "images/James.jpeg", caption: "" }
+    ],
+    summary: "Diagnosed, assembled and tested the complete electronic system of the team's aircraft.",
+    overview: "James is a Queen's Aerospace Design Team aircraft. I worked through its electronic system to find faults, then assembled and tested the full system.",
+    role: [
+      "Diagnosed a servo and wiring failure",
+      "Assembled the electronic system",
+      "Tested the full system before use"
+    ],
+    status: "",
+    tools: "Wiring, servos, system testing",
+    report: "https://drive.google.com/file/d/10UrupCQgKyQBSSrnqQ3aWtDDeeoJyPxW/view?usp=sharing"
+  },
+  {
+    id: "power-distribution-board",
+    title: "Power Distribution Board",
+    org: "Queen's Aerospace Design Team · Systems Integration",
+    img: "images/QADT.png",
+    images: [
+      { src: "images/QADT.png", caption: "" }
+    ],
+    summary: "Redesigned the drone's power distribution board for the AIAA 2026 competition.",
+    overview: "The team's drone needed a power distribution board that fit the AIAA 2026 competition aircraft. I redesigned the board as part of the systems integration team.",
+    role: [
+      "Redesigned the PCB for the competition drone",
+      "Worked with the electrical and propulsion members on fit and wiring"
+    ],
+    status: "",
+    tools: "PCB design",
+    report: "https://drive.google.com/file/d/1p2PXkuXExMGlmt648w7hqaeNsiIGaocX/view?usp=sharing"
+  },
+  {
+    id: "thrust-stand",
+    title: "Thrust Stand",
+    org: "Queen's Aerospace Design Team",
+    img: "images/Thruststand.png",
+    images: [
+      { src: "images/Thruststand.png", caption: "" }
+    ],
+    summary: "A test stand that measures thrust against throttle for the AIAA 2026 competition report.",
+    overview: "The competition report needed real thrust versus throttle data for the team's motor and propeller. I designed a thrust stand to collect it.",
+    role: [
+      "Designed the stand",
+      "Built the data acquisition system with strain gauges, an ADC and an ESP32",
+      "Collected thrust versus throttle data for the report"
+    ],
+    status: "",
+    tools: "Strain gauges, ADC, ESP32",
+    report: "https://drive.google.com/file/d/1SRKwXf8vuMFjGqMYobQFyNJyqF20B-BK/view?usp=sharing"
+  },
+  {
+    id: "water-filtration-system",
+    title: "Water Filtration System",
+    org: "Queen's University · Design course",
+    img: "images/Filtration.jpeg",
+    images: [
+      { src: "images/Filtration.jpeg", caption: "" }
+    ],
+    summary: "A team of five designed a water filtration system with Arduino control and a SolidWorks mechanical design.",
+    overview: "Our team of five designed a water filtration system. An Arduino handled system control and SolidWorks was used for the mechanical design.",
+    role: [
+      "Worked in a team of five",
+      "Contributed to the mechanical design in SolidWorks and the Arduino control"
+    ],
+    status: "",
+    tools: "Arduino, SolidWorks",
+    report: "https://drive.google.com/file/d/1_9xjGcjyw-U5JSDKSPhFvpKtERgKQH9a/view?usp=sharing"
+  }
+];
+
+/* ---------------- page code (no need to edit below) ---------------- */
+var home = document.getElementById("home");
+var projectView = document.getElementById("project-view");
+var projectContent = document.getElementById("project-content");
+var grid = document.getElementById("project-grid");
+var BASE_TITLE = "Flynn Nguyen \u00B7 Mechanical Engineering Portfolio";
+
+function esc(s) {
+  return String(s).replace(/[&<>"]/g, function (c) {
+    return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+  });
+}
+
+/* Project cards on the home page. Each one is a link to its own page. */
+projects.forEach(function (p, i) {
+  var a = document.createElement("a");
+  a.href = "#/projects/" + p.id;
+  a.className = "card" + (i === 0 ? " featured" : "");
+  a.innerHTML =
+    '<img src="' + esc(p.img) + '" alt="" loading="lazy">' +
+    '<div class="card-body">' +
+    (p.inProgress ? '<span class="badge">In progress</span>' : "") +
+    "<h3>" + esc(p.title) + "</h3>" +
+    '<p class="org">' + esc(p.org) + "</p>" +
+    '<p class="sum">' + esc(p.summary) + "</p></div>";
+  grid.appendChild(a);
+});
+
+/* Build one project page */
+function renderProject(index) {
+  var p = projects[index];
+  var prev = projects[index - 1];
+  var next = projects[index + 1];
+
+  var imgs = (p.images && p.images.length ? p.images : [{ src: p.img, caption: "" }]);
+  var gallery = '<div class="gallery' + (imgs.length === 1 ? " single" : "") + '">' +
+    imgs.map(function (im) {
+      return "<figure><img src=\"" + esc(im.src) + "\" alt=\"" + esc(im.caption || p.title) + "\">" +
+        (im.caption ? "<figcaption>" + esc(im.caption) + "</figcaption>" : "") + "</figure>";
+    }).join("") + "</div>";
+
+  var left = "<h4>Overview</h4><p>" + esc(p.overview) + "</p>" +
+    "<h4>What I did</h4><ul>" + p.role.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" +
+    (p.status ? "<h4>Status</h4><p>" + esc(p.status) + "</p>" : "");
+
+  var right = '<div class="meta">' +
+    "<div><strong>Organization</strong>" + esc(p.org) + "</div>" +
+    "<div><strong>Tools</strong>" + esc(p.tools) + "</div>" +
+    (p.report ? '<div><a class="btn secondary" href="' + esc(p.report) + '" target="_blank" rel="noopener">Full report (PDF)</a></div>' : "") +
+    "</div>";
+
+  var pager = '<div class="pager">' +
+    (prev ? '<a href="#/projects/' + prev.id + '"><span>Previous project</span>' + esc(prev.title) + "</a>" : "<span></span>") +
+    (next ? '<a class="next" href="#/projects/' + next.id + '"><span>Next project</span>' + esc(next.title) + "</a>" : "") +
+    "</div>";
+
+  projectContent.innerHTML =
+    '<a class="back" href="#/projects">\u2190 All projects</a>' +
+    (p.inProgress ? '<div><span class="badge">In progress</span></div>' : "") +
+    "<h1>" + esc(p.title) + "</h1>" +
+    '<p class="org">' + esc(p.org) + "</p>" +
+    gallery +
+    '<div class="proj-cols"><div>' + left + "</div>" + right + "</div>" +
+    pager;
+
+  document.title = p.title + " \u00B7 Flynn Nguyen";
+}
+
+/* Router: #/ = home, #/projects = home scrolled to projects, #/projects/<id> = project page */
+function route() {
+  var parts = location.hash.replace(/^#\/?/, "").split("/").filter(Boolean);
+
+  if (parts[0] === "projects" && parts[1]) {
+    var index = projects.findIndex(function (p) { return p.id === parts[1]; });
+    if (index !== -1) {
+      renderProject(index);
+      home.hidden = true;
+      projectView.hidden = false;
+      document.getElementById("contact").hidden = false;
+      window.scrollTo(0, 0);
+      return;
+    }
+  }
+
+  projectView.hidden = true;
+  home.hidden = false;
+  document.title = BASE_TITLE;
+
+  var target = parts[0] && document.getElementById(parts[0]);
+  if (target) {
+    target.scrollIntoView();
+  } else {
+    window.scrollTo(0, 0);
+  }
+}
+
+/* Clicking the link for the page you are already on should still scroll */
+document.querySelectorAll("header.top a").forEach(function (a) {
+  a.addEventListener("click", function () {
+    if (a.getAttribute("href") === location.hash) route();
+  });
+});
+
+window.addEventListener("hashchange", route);
+document.getElementById("year").textContent = new Date().getFullYear();
+route();
+</script>
+</body>
 </html>
