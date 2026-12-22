@@ -118,6 +118,7 @@
   .proj-cols { display: grid; grid-template-columns: 1.6fr 1fr; gap: 56px; margin-top: 8px; }
   .proj h4 { margin: 28px 0 8px; font-size: 16px; font-weight: 700; }
   .proj h4:first-child { margin-top: 0; }
+  .proj h5 { margin: 20px 0 6px; font-size: 15px; font-weight: 600; }
   .proj p { max-width: 62ch; margin: 0 0 12px; }
   .proj ul { margin: 0; padding-left: 20px; max-width: 62ch; }
   .proj li { margin-bottom: 8px; }
@@ -130,6 +131,13 @@
   .gallery.single img { width: auto; max-width: 100%; max-height: 440px; object-fit: contain; }
   .gallery figcaption { color: var(--muted); font-size: 14px; margin-top: 6px; }
   .gallery.single { grid-template-columns: 1fr; }
+  .gallery video { width: 100%; max-height: 440px; display: block; background: #000; border: 1px solid var(--line); border-radius: 4px; object-fit: contain; }
+  .gallery .wide { grid-column: 1 / -1; }
+  .gallery .gallery-title { grid-column: 1 / -1; margin: 8px 0 0; font-size: 18px; font-weight: 700; letter-spacing: -0.01em; }
+  @media (min-width: 1000px) {
+    .gallery .span2 { grid-column: span 2; }
+    .gallery .span2 video { max-height: none; }
+  }
   .pager { display: flex; justify-content: space-between; gap: 16px; margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--line); }
   .pager a { text-decoration: none; font-weight: 600; max-width: 45%; }
   .pager a:hover { color: var(--muted); }
@@ -236,7 +244,7 @@
           <div><h3>Systems Integration Engineer Intern, Realtime Robotics</h3><p>UAV flight control systems and a backup power supply board designed in Altium Designer.</p></div>
         </li>
         <li>
-          <div class="when">2026 – present</div>
+          <div class="when">Fall 2026</div>
           <div><h3>Teaching Assistant, Queen's University</h3><p>Facilitate design studios for 12 to 16 student teams a week, coaching technical reports and 3D modeling.</p></div>
         </li>
       </ul>
@@ -285,8 +293,10 @@
 /* ------------------------------------------------------------------
    EDIT YOUR PROJECTS HERE.
    Each project gets its own page at  yoursite/#/projects/<id>
-   - images: a list of pictures from your images folder. Add more
-     lines to show a bigger gallery. caption is optional.
+   - images: a list of pictures or videos from your images folder.
+     A picture is { src: "images/file.jpg", caption: "" }.
+     A video is   { video: "images/file.mp4", caption: "" }.
+     Add  wide: true  to make an item span the full width.
    - report: link to a full PDF (leave "" for none).
    ------------------------------------------------------------------ */
 var projects = [
@@ -309,6 +319,111 @@ var projects = [
     ],
     status: "In progress. The project runs until March 2027. This page will be updated with CAD renders and simulation results as each phase finishes.",
     tools: "Fusion 360, MATLAB Simscape Multibody",
+    report: ""
+  },
+  {
+    id: "cart-pole",
+    title: "Cart-Pole Control Project",
+    org: "Queen's University · MECH 302 · Team of four · Fall 2026",
+    img: "images/cartpole-thumb.jpg",
+    images: [
+      { heading: "Main goal: swing-up and balance" },
+      { video: "images/cartpole-swingup.mp4", caption: "Swing-up: the cart drives back and forth to pump energy into the pendulum and swing it up from hanging." },
+      { video: "images/cartpole-balance.mp4", span2: true, caption: "Balancing: the controller holds the pendulum upright with small cart corrections." },
+      // Plots: save each as a PNG in the images folder, then remove the two slashes at the start of the line.
+      // { src: "images/cartpole-amplitude-vs-distance.png", caption: "Swing amplitude after a move versus travel distance: hardware measurements and the damped model." },
+      // { src: "images/cartpole-control-results.png", caption: "Closed-loop results for the three tasks: unforced swing, simulation and hardware." },
+      { heading: "Extension challenge: 3D-printed housing" },
+      { src: "images/cartpole-case-1.jpeg", caption: "3D-printed housing for the electronics, with vent slots and cable openings." },
+      { src: "images/cartpole-case-2.jpeg", caption: "Side view of the printed case." },
+      { src: "images/cartpole-case-3.jpeg", caption: "Inside the case: the PCB sits above the power bank in a two-compartment design." },
+      { video: "images/cartpole-housing-demo.mp4", wide: true, caption: "Screen recording: asking Claude to revise the housing in Onshape (moving the micro-USB port up 4 mm and keeping the old version as a branch)." }
+    ],
+    summary: "Wrote the test firmware and dynamics model for a belt-driven cart-pole system built by a team of four.",
+    sections: [
+      {
+        h: "Overview",
+        p: [
+          "A team of four built and controlled a cart-pole system: a pendulum mounted on a belt-driven cart that moves along a track. Over three milestones we characterised the hardware, modelled the dynamics, identified the damping, and used feedback control to change how the pendulum behaves."
+        ]
+      },
+      {
+        h: "My role",
+        p: [
+          "Each milestone gave every team member a different role, and each member was assessed in an oral exam on that role. Mine were Hardware Coding Engineer (Milestone 1), Modelling Engineer (Milestone 2) and Efficiency Manager (Milestone 3)."
+        ]
+      },
+      {
+        h: "The system",
+        ul: [
+          "Cart: a NEMA 17 stepper motor with a DRV8825 driver at 1/8 microstepping, driving a GT2 belt over a 20-tooth pulley. That gives 1600 steps per revolution and 40 steps per mm (0.025 mm per step).",
+          "Pendulum: a 3D-printed triangular plate, about 12.2 cm long and 6.0 cm wide at the base, mounted on a 600 pulse per revolution rotary encoder (0.6 degrees per count). Pockets for nuts and bolts let us add 1, 2 or 3 bolts (about 16 g each, about 11 cm from the pivot) to change the moment of inertia.",
+          "Electronics and software: an Arduino running the AccelStepper and RotaryEncoder libraries, and Python with pySerial, pandas, NumPy, SciPy and Matplotlib. All data was logged at 100 Hz to CSV files.",
+          "Limits we verified: a reliable maximum speed of 7500 steps/s (187.5 mm/s) and a reliable maximum acceleration of 185,000 steps/s² (4.6 m/s²)."
+        ]
+      },
+      {
+        h: "What I did",
+        subs: [
+          {
+            h: "Milestone 1: Hardware Coding Engineer",
+            ul: [
+              "Wrote non-blocking Arduino firmware with a trapezoidal motion profile (AccelStepper), serial-triggered runs, and timed logging of time, pendulum angle and cart position.",
+              "Wrote the Python script that triggers runs, captures the data and runs an FFT. The pendulum's natural frequency came out at 1.6 Hz (period 0.625 s).",
+              "Found the maximum reliable speed and acceleration by raising them step by step and checking for skipped steps. The cart had to return to the same mark every cycle.",
+              "Measured how the swing amplitude after a move depends on the travel distance. The amplitude was about 17 degrees at 50 mm, about 1 degree at 100 mm, about 16 degrees at 150 mm and about 1 to 2 degrees at 200 mm. The pattern repeats about every 99 mm, which matches cart speed times the pendulum period.",
+              "The explanation is that the start and the stop of a move each kick the pendulum. The two kicks are separated by D/v (distance over speed). They cancel when that time is a whole number of pendulum periods and add up when it is a half-integer number of periods."
+            ]
+          },
+          {
+            h: "Milestone 2: Modelling Engineer",
+            ul: [
+              "Derived the equation of motion for a triangular-plate pendulum on a moving pivot using Newton-Euler, and found the moment of inertia by integrating over the triangle: I_A = m(l²/2 + b²/24).",
+              "The final model with viscous damping is θ'' = -c1 sin(θ) - c2 x'' cos(θ) - β θ', with c1 = g/L and c2 = 1/L. I used the linear version for control design and the nonlinear version for simulation.",
+              "The plate-only derivation predicted a natural frequency of 1.63 Hz, within about 2% of the measured 1.6 Hz. The measured frequency gave an effective length of about 9.7 cm.",
+              "Estimated the damping β from free-decay recordings using the logarithmic decrement. The value is about 0.4 to 0.6 per second, a damping ratio of about 0.02 to 0.03, so the pendulum is lightly damped. A rough fit of the model to my amplitude data gave the same range.",
+              "Simulated the amplitude-versus-distance study in Python (31 distances, 50 to 350 mm in 10 mm steps) and compared it with the hardware data. The model reproduced the pattern, with the highs and lows within about 3 mm of the measured distances, and after fitting the damping it matched the measured amplitudes to within about 1 degree rms.",
+              "Designed closed-loop control by pole placement. The cart acceleration command is a gain times the pendulum angle plus a gain times its angular rate (g_p and g_d), which sets the closed-loop frequency and decay rate. The three tasks were to quash the oscillation as fast as possible, hold the oscillation amplitude, and push the oscillation frequency above the natural frequency.",
+              "The simulation included the real limits: the 100 Hz update, the encoder resolution, and the acceleration and speed caps. It predicted reaching 10% of the initial amplitude in about 0.3 s (unforced, it takes about 9.5 s), holding the amplitude constant, and raising the frequency from 1.6 Hz to about 2.2 Hz. On the hardware, each task was run with the same sequence (a 50 mm open-loop move that leaves the pendulum swinging at about 17 degrees, a 0.7 s hold, then 10 s of feedback, logged at 100 Hz) and compared with the unforced swing and the simulation.",
+              "Converted the gains to hardware units for the Arduino code (steps/s² per degree)."
+            ]
+          },
+          {
+            h: "Milestone 3: Efficiency Manager",
+            ul: [
+              "Took responsibility for the statistical analysis and for making sure all runs were collected and processed the same way.",
+              "The question was whether the damping depends on the pendulum's inertia. We tested 3 bolt configurations with 21 runs each (63 runs in total). From each run I took the decay rate λ, then b = -2λ (per second) and c = b × I_P (torque per unit angular velocity).",
+              "I ran a one-way ANOVA with a Tukey follow-up (Welch ANOVA or Kruskal-Wallis if the assumptions did not hold) to compare the three configurations.",
+              "I fitted log b against log I_P: a slope of -1 means c does not depend on inertia, and a slope of 0 means b does not.",
+              "Set up consistent data collection: a fixed motion profile, fixed file naming and columns, one analysis method for all files, and a run order that spreads drift across the configurations. I wrote the Python scripts for the analysis."
+            ]
+          },
+          {
+            h: "Final challenge: electronics housing",
+            ul: [
+              "The team used an LLM to remodel a 3D-printed housing for the electronics. The photos and the screen recording above show the printed case and the revision."
+            ]
+          }
+        ]
+      },
+      {
+        h: "Results",
+        ul: [
+          "Natural frequency: 1.6 Hz measured, 1.63 Hz from the model.",
+          "Damping from free-decay recordings: about 0.4 to 0.6 per second, a damping ratio of about 0.02 to 0.03. An unforced swing takes roughly 8 to 11 seconds to fall to 10% of its starting amplitude.",
+          "Amplitude versus distance, hardware compared with simulation: the amplitude rose and fell with distance in a repeating pattern, about 17 degrees at 50 mm, about 1 degree near 100 mm and about 16 degrees near 150 mm, repeating about every 99 mm. The damped model matched the measured values to within about 1 degree rms.",
+          "Closed-loop control: the simulation predicted reaching 10% of the initial amplitude in about 0.3 s and raising the frequency to about 2.2 Hz. Each task was run on the hardware and compared with the unforced swing and the simulation."
+        ]
+      },
+      {
+        h: "What I learned",
+        p: [
+          "Checking units in my derivation caught an algebra error that had shifted the predicted natural frequency by about 7%, so I now run a dimension check before trusting an equation. The Milestone 1 amplitude pattern looked odd until I treated the start and stop of each move as two kicks separated by distance over speed, which explained why it repeated every 99 mm. In Milestone 3, comparing 63 runs only worked because every file went through the same analysis."
+        ]
+      }
+    ],
+    status: "",
+    tools: "Arduino (AccelStepper), Python (pySerial, pandas, NumPy, SciPy, Matplotlib), Onshape",
     report: ""
   },
   {
@@ -434,6 +549,24 @@ projects.forEach(function (p, i) {
   grid.appendChild(a);
 });
 
+/* Long project pages: a list of sections, each with paragraphs, bullets and sub-sections */
+function renderList(items) {
+  return "<ul>" + items.map(function (t) { return "<li>" + esc(t) + "</li>"; }).join("") + "</ul>";
+}
+function renderSections(sections) {
+  return sections.map(function (s) {
+    var out = "<h4>" + esc(s.h) + "</h4>";
+    (s.p || []).forEach(function (t) { out += "<p>" + esc(t) + "</p>"; });
+    if (s.ul) out += renderList(s.ul);
+    (s.subs || []).forEach(function (sub) {
+      out += "<h5>" + esc(sub.h) + "</h5>";
+      (sub.p || []).forEach(function (t) { out += "<p>" + esc(t) + "</p>"; });
+      if (sub.ul) out += renderList(sub.ul);
+    });
+    return out;
+  }).join("");
+}
+
 /* Build one project page */
 function renderProject(index) {
   var p = projects[index];
@@ -443,11 +576,15 @@ function renderProject(index) {
   var imgs = (p.images && p.images.length ? p.images : [{ src: p.img, caption: "" }]);
   var gallery = '<div class="gallery' + (imgs.length === 1 ? " single" : "") + '">' +
     imgs.map(function (im) {
-      return "<figure><img src=\"" + esc(im.src) + "\" alt=\"" + esc(im.caption || p.title) + "\">" +
+      if (im.heading) return '<h4 class="gallery-title">' + esc(im.heading) + '</h4>';
+      var media = im.video
+        ? '<video controls preload="metadata" playsinline src="' + esc(im.video) + '"></video>'
+        : '<img src="' + esc(im.src) + '" alt="' + esc(im.caption || p.title) + '">';
+      return '<figure' + (im.wide ? ' class="wide"' : (im.span2 ? ' class="span2"' : '')) + '>' + media +
         (im.caption ? "<figcaption>" + esc(im.caption) + "</figcaption>" : "") + "</figure>";
     }).join("") + "</div>";
 
-  var left = "<h4>Overview</h4><p>" + esc(p.overview) + "</p>" +
+  var left = p.sections ? renderSections(p.sections) : "<h4>Overview</h4><p>" + esc(p.overview) + "</p>" +
     "<h4>What I did</h4><ul>" + p.role.map(function (r) { return "<li>" + esc(r) + "</li>"; }).join("") + "</ul>" +
     (p.status ? "<h4>Status</h4><p>" + esc(p.status) + "</p>" : "");
 
